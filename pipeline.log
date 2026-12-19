@@ -1,0 +1,4 @@
+2026-12-19 13:43:41,750 - INFO - Starting environmental data ingestion...
+2026-12-19 13:43:42,490 - INFO - Weather ingestion completed.
+2026-12-19 13:43:43,162 - INFO - Air quality ingestion completed.
+2026-12-19 13:43:43,162 - INFO - Pipeline completed successfully.

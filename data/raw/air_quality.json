@@ -1,0 +1,37 @@
+{
+    "city": "Lahore",
+    "extracted_at": "2026-12-19T13:43:43.159854+05:00",
+    "air_quality": {
+        "latitude": 31.5,
+        "longitude": 74.40001,
+        "generationtime_ms": 0.3039836883544922,
+        "utc_offset_seconds": 18000,
+        "timezone": "Asia/Karachi",
+        "timezone_abbreviation": "GMT+5",
+        "elevation": 220.0,
+        "current_units": {
+            "time": "iso8601",
+            "interval": "seconds",
+            "pm10": "\u03bcg/m\u00b3",
+            "pm2_5": "\u03bcg/m\u00b3",
+            "carbon_monoxide": "\u03bcg/m\u00b3",
+            "nitrogen_dioxide": "\u03bcg/m\u00b3",
+            "sulphur_dioxide": "\u03bcg/m\u00b3",
+            "ozone": "\u03bcg/m\u00b3",
+            "us_aqi": "USAQI",
+            "european_aqi": "EAQI"
+        },
+        "current": {
+            "time": "2026-12-19T13:00",
+            "interval": 3600,
+            "pm10": 47.0,
+            "pm2_5": 44.4,
+            "carbon_monoxide": 1373.0,
+            "nitrogen_dioxide": 11.5,
+            "sulphur_dioxide": 19.2,
+            "ozone": 145.0,
+            "us_aqi": 203,
+            "european_aqi": 73
+        }
+    }
+}
