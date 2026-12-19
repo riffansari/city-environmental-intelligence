@@ -1,0 +1,37 @@
+version: 2
+
+models:
+  - name: stg_weather
+    description: "Staged daily weather observations for Lahore."
+    columns:
+      - name: city
+        tests:
+          - not_null
+      - name: extracted_at
+        tests:
+          - not_null
+      - name: temperature_c
+        tests:
+          - not_null
+      - name: humidity_pct
+        tests:
+          - not_null
+
+  - name: stg_air_quality
+    description: "Staged air quality observations for Lahore."
+    columns:
+      - name: city
+        tests:
+          - not_null
+      - name: extracted_at
+        tests:
+          - not_null
+      - name: pm2_5
+        tests:
+          - not_null
+      - name: pm10
+        tests:
+          - not_null
+      - name: us_aqi
+        tests:
+          - not_null

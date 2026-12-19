@@ -1,0 +1,9 @@
+version: 2
+
+sources:
+  - name: bronze
+    database: CITY_ENVIRONMENT_DB
+    schema: BRONZE
+    tables:
+      - name: weather_raw
+      - name: air_quality_raw
