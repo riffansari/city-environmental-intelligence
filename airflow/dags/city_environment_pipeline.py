@@ -1,4 +1,5 @@
 from datetime import datetime
+import subprocess
 from airflow.sdk import dag, task
 
 
@@ -52,12 +53,36 @@ def city_environment_pipeline():
         hook.run(weather_sql)
         hook.run(air_quality_sql)
 
-        print("Weather and air quality data loaded into Snowflake.")
+        print("Snowflake loading completed.")
+
+    @task
+    def run_dbt():
+        subprocess.run(
+            [
+                "dbt", "run",
+                "--project-dir", "/opt/airflow/project/city_environment_dbt",
+                "--profiles-dir", "/home/airflow/.dbt",
+            ],
+            check=True,
+        )
+
+    @task
+    def test_dbt():
+        subprocess.run(
+            [
+                "dbt", "test",
+                "--project-dir", "/opt/airflow/project/city_environment_dbt",
+                "--profiles-dir", "/home/airflow/.dbt",
+            ],
+            check=True,
+        )
 
     ingestion = run_ingestion()
     snowflake_loading = load_to_snowflake()
+    dbt_transformation = run_dbt()
+    dbt_testing = test_dbt()
 
-    ingestion >> snowflake_loading
+    ingestion >> snowflake_loading >> dbt_transformation >> dbt_testing
 
 
 city_environment_pipeline()
