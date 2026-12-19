@@ -2,3 +2,155 @@
 2026-12-19 13:43:42,490 - INFO - Weather ingestion completed.
 2026-12-19 13:43:43,162 - INFO - Air quality ingestion completed.
 2026-12-19 13:43:43,162 - INFO - Pipeline completed successfully.
+2026-12-19 14:19:10,006 - INFO - Starting environmental data ingestion...
+2026-12-19 14:19:10,582 - INFO - Weather ingestion completed.
+2026-12-19 14:19:11,326 - INFO - Air quality ingestion completed.
+2026-12-19 14:19:11,326 - INFO - Pipeline completed successfully.
+2026-12-19 14:23:08,311 - INFO - Starting environmental data ingestion...
+2026-12-19 14:23:09,045 - INFO - Weather ingestion completed.
+2026-12-19 14:23:09,715 - INFO - Air quality ingestion completed.
+2026-12-19 14:23:09,716 - INFO - Pipeline completed successfully.
+2026-12-19 14:23:52,596 - INFO - Found credentials in shared credentials file: ~/.aws/credentials
+2026-12-19 14:23:52,752 - INFO - Starting environmental data ingestion...
+2026-12-19 14:23:53,465 - INFO - Weather ingestion completed.
+2026-12-19 14:23:54,075 - INFO - Air quality ingestion completed.
+2026-12-19 14:23:54,075 - INFO - Pipeline completed successfully.
+2026-12-19 14:25:51,241 - INFO - Found credentials in shared credentials file: ~/.aws/credentials
+2026-12-19 14:25:51,372 - INFO - Starting environmental data ingestion...
+2026-12-19 14:25:52,232 - ERROR - S3 upload failed.
+Traceback (most recent call last):
+  File "C:\Users\Hp\Desktop\city-environmental-intelligence\ingestion\s3_storage.py", line 12, in upload_to_s3
+    s3.upload_file(
+    ~~~~~~~~~~~~~~^
+        file_path,
+        ^^^^^^^^^^
+        BUCKET_NAME,
+        ^^^^^^^^^^^^
+        s3_key
+        ^^^^^^
+    )
+    ^
+  File "C:\Users\Hp\Desktop\city-environmental-intelligence\venv\Lib\site-packages\botocore\context.py", line 123, in wrapper
+    return func(*args, **kwargs)
+  File "C:\Users\Hp\Desktop\city-environmental-intelligence\venv\Lib\site-packages\boto3\s3\inject.py", line 175, in upload_file
+    return transfer.upload_file(
+           ~~~~~~~~~~~~~~~~~~~~^
+        filename=Filename,
+        ^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+        callback=Callback,
+        ^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Hp\Desktop\city-environmental-intelligence\venv\Lib\site-packages\boto3\s3\transfer.py", line 452, in upload_file
+    future.result()
+    ~~~~~~~~~~~~~^^
+  File "C:\Users\Hp\Desktop\city-environmental-intelligence\venv\Lib\site-packages\s3transfer\futures.py", line 111, in result
+    return self._coordinator.result()
+           ~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Hp\Desktop\city-environmental-intelligence\venv\Lib\site-packages\s3transfer\futures.py", line 287, in result
+    raise self._exception
+  File "C:\Users\Hp\Desktop\city-environmental-intelligence\venv\Lib\site-packages\s3transfer\tasks.py", line 272, in _main
+    self._submit(transfer_future=transfer_future, **kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Hp\Desktop\city-environmental-intelligence\venv\Lib\site-packages\s3transfer\upload.py", line 596, in _submit
+    upload_input_manager.provide_transfer_size(transfer_future)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\Hp\Desktop\city-environmental-intelligence\venv\Lib\site-packages\s3transfer\upload.py", line 245, in provide_transfer_size
+    self._osutil.get_file_size(transfer_future.meta.call_args.fileobj)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Hp\Desktop\city-environmental-intelligence\venv\Lib\site-packages\s3transfer\utils.py", line 262, in get_file_size
+    return os.path.getsize(filename)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "<frozen genericpath>", line 87, in getsize
+FileNotFoundError: [WinError 2] The system cannot find the file specified: 'weather.json'
+2026-12-19 14:25:52,249 - ERROR - Pipeline execution failed.
+Traceback (most recent call last):
+  File "C:\Users\Hp\Desktop\city-environmental-intelligence\main.py", line 18, in main
+    upload_to_s3("weather.json", "raw/weather/weather.json")
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Hp\Desktop\city-environmental-intelligence\ingestion\s3_storage.py", line 12, in upload_to_s3
+    s3.upload_file(
+    ~~~~~~~~~~~~~~^
+        file_path,
+        ^^^^^^^^^^
+        BUCKET_NAME,
+        ^^^^^^^^^^^^
+        s3_key
+        ^^^^^^
+    )
+    ^
+  File "C:\Users\Hp\Desktop\city-environmental-intelligence\venv\Lib\site-packages\botocore\context.py", line 123, in wrapper
+    return func(*args, **kwargs)
+  File "C:\Users\Hp\Desktop\city-environmental-intelligence\venv\Lib\site-packages\boto3\s3\inject.py", line 175, in upload_file
+    return transfer.upload_file(
+           ~~~~~~~~~~~~~~~~~~~~^
+        filename=Filename,
+        ^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+        callback=Callback,
+        ^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Hp\Desktop\city-environmental-intelligence\venv\Lib\site-packages\boto3\s3\transfer.py", line 452, in upload_file
+    future.result()
+    ~~~~~~~~~~~~~^^
+  File "C:\Users\Hp\Desktop\city-environmental-intelligence\venv\Lib\site-packages\s3transfer\futures.py", line 111, in result
+    return self._coordinator.result()
+           ~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Hp\Desktop\city-environmental-intelligence\venv\Lib\site-packages\s3transfer\futures.py", line 287, in result
+    raise self._exception
+  File "C:\Users\Hp\Desktop\city-environmental-intelligence\venv\Lib\site-packages\s3transfer\tasks.py", line 272, in _main
+    self._submit(transfer_future=transfer_future, **kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Hp\Desktop\city-environmental-intelligence\venv\Lib\site-packages\s3transfer\upload.py", line 596, in _submit
+    upload_input_manager.provide_transfer_size(transfer_future)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\Hp\Desktop\city-environmental-intelligence\venv\Lib\site-packages\s3transfer\upload.py", line 245, in provide_transfer_size
+    self._osutil.get_file_size(transfer_future.meta.call_args.fileobj)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Hp\Desktop\city-environmental-intelligence\venv\Lib\site-packages\s3transfer\utils.py", line 262, in get_file_size
+    return os.path.getsize(filename)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "<frozen genericpath>", line 87, in getsize
+FileNotFoundError: [WinError 2] The system cannot find the file specified: 'weather.json'
+2026-12-19 14:28:10,570 - INFO - Found credentials in shared credentials file: ~/.aws/credentials
+2026-12-19 14:28:10,700 - INFO - Starting environmental data ingestion...
+2026-12-19 14:28:11,900 - INFO - Uploaded data/raw/weather.json to s3://city-environment-riffa/raw/weather/weather.json
+2026-12-19 14:28:11,900 - INFO - Weather ingestion completed.
+2026-12-19 14:28:12,501 - ERROR - Pipeline execution failed.
+Traceback (most recent call last):
+  File "C:\Users\Hp\Desktop\city-environmental-intelligence\main.py", line 24, in main
+    save_json(air_quality_data, "data/raw/air_quality.json")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Hp\Desktop\city-environmental-intelligence\ingestion\storage.py", line 12, in save_json
+    with open(file_path, "w") as file:
+         ~~~~^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'data\\raw\\data\\raw\\air_quality.json'
+2026-12-19 14:28:40,841 - INFO - Found credentials in shared credentials file: ~/.aws/credentials
+2026-12-19 14:28:40,967 - INFO - Starting environmental data ingestion...
+2026-12-19 14:28:42,252 - INFO - Uploaded data/raw/weather.json to s3://city-environment-riffa/raw/weather/weather.json
+2026-12-19 14:28:42,253 - INFO - Weather ingestion completed.
+2026-12-19 14:28:42,830 - ERROR - Pipeline execution failed.
+Traceback (most recent call last):
+  File "C:\Users\Hp\Desktop\city-environmental-intelligence\main.py", line 24, in main
+    save_json(air_quality_data, "raw/air_quality.json")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Hp\Desktop\city-environmental-intelligence\ingestion\storage.py", line 12, in save_json
+    with open(file_path, "w") as file:
+         ~~~~^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'data\\raw\\raw\\air_quality.json'
+2026-12-19 14:31:35,960 - INFO - Found credentials in shared credentials file: ~/.aws/credentials
+2026-12-19 14:31:36,093 - INFO - Starting environmental data ingestion...
+2026-12-19 14:31:37,165 - INFO - Uploaded data/raw/weather.json to s3://city-environment-riffa/raw/weather/weather.json
+2026-12-19 14:31:37,166 - INFO - Weather ingestion completed.
+2026-12-19 14:31:37,939 - INFO - Uploaded data/raw/air_quality.json to s3://city-environment-riffa/raw/air_quality/air_quality.json
+2026-12-19 14:31:37,939 - INFO - Air quality ingestion completed.
+2026-12-19 14:31:37,940 - INFO - Pipeline completed successfully.
+2026-12-19 14:34:52,572 - INFO - Found credentials in shared credentials file: ~/.aws/credentials
+2026-12-19 14:34:54,303 - INFO - Uploaded data/raw/weather.json to s3://city-environment-riffa/raw/weather/year=2026/month=12/day=19/weather.json
+2026-12-19 14:34:54,303 - INFO - Weather ingestion completed.
+2026-12-19 14:34:55,086 - INFO - Uploaded data/raw/air_quality.json to s3://city-environment-riffa/raw/air_quality/year=2026/month=12/day=19/air_quality.json
+2026-12-19 14:34:55,086 - INFO - Air quality ingestion completed.
+2026-12-19 14:34:55,087 - INFO - Pipeline completed successfully.
+2026-12-19 14:34:55,087 - INFO - Starting environmental data ingestion...
