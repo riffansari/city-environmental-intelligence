@@ -1,5 +1,6 @@
 from datetime import datetime
 import subprocess
+
 from airflow.sdk import dag, task
 
 
@@ -15,9 +16,11 @@ def city_environment_pipeline():
     @task
     def run_ingestion():
         import sys
+
         sys.path.insert(0, "/opt/airflow/project")
 
         from main import main
+
         main()
 
     @task
@@ -59,9 +62,13 @@ def city_environment_pipeline():
     def run_dbt():
         subprocess.run(
             [
-                "dbt", "run",
-                "--project-dir", "/opt/airflow/project/city_environment_dbt",
-                "--profiles-dir", "/home/airflow/.dbt",
+                "dbt",
+                "run",
+                "--no-partial-parse",
+                "--project-dir",
+                "/opt/airflow/project/city_environment_dbt",
+                "--profiles-dir",
+                "/home/airflow/.dbt",
             ],
             check=True,
         )
@@ -70,9 +77,13 @@ def city_environment_pipeline():
     def test_dbt():
         subprocess.run(
             [
-                "dbt", "test",
-                "--project-dir", "/opt/airflow/project/city_environment_dbt",
-                "--profiles-dir", "/home/airflow/.dbt",
+                "dbt",
+                "test",
+                "--no-partial-parse",
+                "--project-dir",
+                "/opt/airflow/project/city_environment_dbt",
+                "--profiles-dir",
+                "/home/airflow/.dbt",
             ],
             check=True,
         )
