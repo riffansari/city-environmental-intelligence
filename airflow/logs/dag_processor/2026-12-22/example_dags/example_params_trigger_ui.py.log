@@ -1,0 +1,2 @@
+{"timestamp":"2026-12-22T12:02:30.103366Z","level":"info","event":"Filling up the DagBag from /home/airflow/.local/lib/python3.13/site-packages/airflow/example_dags/example_params_trigger_ui.py","logger":"airflow.dag_processing.dagbag.BundleDagBag","filename":"dagbag.py","lineno":583}
+{"timestamp":"2026-12-22T12:03:00.668421Z","level":"info","event":"Filling up the DagBag from /home/airflow/.local/lib/python3.13/site-packages/airflow/example_dags/example_params_trigger_ui.py","logger":"airflow.dag_processing.dagbag.BundleDagBag","filename":"dagbag.py","lineno":583}
