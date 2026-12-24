@@ -154,3 +154,9 @@ FileNotFoundError: [Errno 2] No such file or directory: 'data\\raw\\raw\\air_qua
 2026-12-19 14:34:55,086 - INFO - Air quality ingestion completed.
 2026-12-19 14:34:55,087 - INFO - Pipeline completed successfully.
 2026-12-19 14:34:55,087 - INFO - Starting environmental data ingestion...
+2026-12-24 10:36:30,100 - INFO - Found credentials in shared credentials file: ~/.aws/credentials
+2026-12-24 10:36:31,631 - INFO - Uploaded data/historical/historical_weather.csv to s3://city-environment-riffa/historical/weather/historical_weather.csv
+2026-12-24 10:36:31,922 - INFO - Uploaded data/historical/historical_air_quality.csv to s3://city-environment-riffa/historical/air_quality/historical_air_quality.csv
+2026-12-24 10:39:32,350 - INFO - Found credentials in shared credentials file: ~/.aws/credentials
+2026-12-24 10:39:34,711 - INFO - Uploaded data/historical/historical_weather.csv to s3://city-environment-riffa/raw/historical/weather/historical_weather.csv
+2026-12-24 10:39:35,403 - INFO - Uploaded data/historical/historical_air_quality.csv to s3://city-environment-riffa/raw/historical/air_quality/historical_air_quality.csv
