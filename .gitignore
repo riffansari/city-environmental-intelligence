@@ -1,9 +1,30 @@
-venv/
-.env
-__pycache__/
-*.pyc
-.pytest_cache/
+# Python virtual environments
 venv/
 dbt_venv/
-__pycache__/
+
+# Environment variables and credentials
 .env
+.env.*
+
+# Python cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Airflow
+airflow/logs/
+airflow/config/
+
+# dbt
+city_environment_dbt/logs/
+city_environment_dbt/target/
+city_environment_dbt/dbt_packages/
+city_environment_dbt/.user.yml
+
+# IDE and editor files
+.vscode/
+.idea/
+
+# Operating system files
+.DS_Store
+Thumbs.db
